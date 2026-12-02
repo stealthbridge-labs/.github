@@ -1,53 +1,67 @@
 # Contributing to StealthBridge
 
-Thank you for building confidential payments infrastructure on Stellar. We welcome thoughtful pull requests, reproducible security research, UX improvements, protocol reviews and documentation.
+Thank you for contributing to StealthBridge, an open-source Stellar platform being built for privacy-preserving cross-border stablecoin payments. We welcome engineering, security, documentation, design, testing and developer-experience contributions that improve the real product for individuals, businesses and payment providers.
 
-> **Testnet research only.** No real funds, private keys, account recovery phrases, private payment witnesses, real KYC records or live provider credentials in issues, pull requests, screenshots or test fixtures.
+Start with the [organization profile](profile/README.md), the [product roadmap](ROADMAP.md), the [canonical privacy model](https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/PRIVACY-MODEL.md) and the README/CONTRIBUTING guide in the repository you intend to change.
 
-## Find a task
+## Find the right repository
 
-We have **10 initial scoped contributor issues** across the four repositories:
+| Repository | Areas of contribution | Primary checks |
+| --- | --- | --- |
+| [Frontend](https://github.com/stealthbridge-labs/stealthbridge-frontend) | Next.js/TypeScript, personal and business workflows, accessible UI, BFF integration | `npm run typecheck`, `npm run lint`, `npm run build`, landing/SEO checks, Node tests and Playwright |
+| [Backend](https://github.com/stealthbridge-labs/stealthbridge-backend) | Rust/Axum, PostgreSQL, account/organization authorization, event observation, payment state and webhooks | `cargo fmt`, Clippy, tests with a disposable PostgreSQL database, migration and OpenAPI guards |
+| [SDK](https://github.com/stealthbridge-labs/stealthbridge-sdk) | TypeScript ESM, Stellar wallet signing, client-side privacy operations, typed API clients and package exports | `npm run verify`, package consumer tests and privacy-lock compatibility |
+| [Contracts](https://github.com/stealthbridge-labs/stealthbridge-contracts) | Soroban integration, upstream pins, reproducible WASM, privacy lock and deployment verification | Lock tests, source verification, reproducible pool build and local E2E |
 
-- [Frontend](https://github.com/stealthbridge-labs/stealthbridge-frontend/issues) — Next.js/TypeScript, wallet UX, design accessibility, corridor discovery.
-- [Backend](https://github.com/stealthbridge-labs/stealthbridge-backend/issues) — Rust/Axum, settlement idempotency, RPC observation, organization authentication.
-- [Contracts](https://github.com/stealthbridge-labs/stealthbridge-contracts/issues) — Soroban authorization/TTL and privacy feasibility research.
-- [SDK](https://github.com/stealthbridge-labs/stealthbridge-sdk/issues) — client generation and wallet-owned privacy adapters.
-
-Review issue scope and acceptance criteria and comment with your approach before major work. Comments do not imply formal assignment.
+Use the issue tracker for the relevant repository. Check labels, current roadmap and acceptance criteria before starting work. For a cross-repository change, identify all affected repos and coordinate wire-model, privacy-lock and SDK compatibility changes rather than implementing one side in isolation.
 
 ## Contribution workflow
 
-1. Read the [organization overview](profile/README.md), target repository README and [protocol RFC](https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/docs/RFC-0001-PLATFORM-ARCHITECTURE.md).
-2. Review the [threat model](https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/docs/THREAT-MODEL-v0.2.md), official [Stellar documentation](https://developers.stellar.org/docs) and exact SDK/protocol versions.
-3. Create a branch in your fork, implement a bounded change and add appropriate tests.
-4. Open a PR linking its issue, summarizing tradeoffs, including evidence and documenting limitations.
-5. Apply maintainer review feedback; do not interpret passing CI as permission to deploy or move funds.
+1. Read the relevant repository instructions and current implementation before proposing a design.
+2. Choose an open issue or create a focused issue describing the user problem, scope, constraints and acceptance criteria.
+3. For external contributions, fork the repository or create a topic branch in your own namespace. Keep the change focused and avoid mixing unrelated formatting, generated files or refactors.
+4. Add or update tests alongside the behavior change. Include documentation when the public API, supported capability or operator workflow changes.
+5. Run the relevant repository checks and include the exact commands/results in your pull request.
+6. Open a pull request against `main`, link the issue, describe design choices and trade-offs, and include screenshots for meaningful UI changes or reproducible evidence for protocol changes.
+7. Address review feedback and keep the branch up to date. Do not deploy, publish, run privileged Testnet operations or apply production migrations as part of an ordinary contribution.
 
-## Validation expectations
+A comment expressing interest does not imply issue assignment. Passing CI does not authorize a deployment or financial operation.
 
-| Area | Baseline |
-| --- | --- |
-| Frontend | `npm run typecheck`, `npm run build`, accessibility, responsive and reduced-motion review |
-| Backend | `cargo fmt --all -- --check`, `cargo test`, Clippy, tenant boundaries and concurrency tests |
-| Contracts | `cargo test --workspace`, WASM build, auth/TTL/replay tests where applicable |
-| SDK | `npm run typecheck`, `npm run build`, OpenAPI compatibility and no-secret guarantees |
+## Product and privacy integrity
 
-Check repository instructions for exact versions and CI rules.
+- StealthBridge is not a public XLM payment app. The purpose is confidential cross-border stablecoin payments on Stellar.
+- Use the upstream Stellar Private Payments implementation for the Personal privacy rail. Do not invent custom cryptography, circuits, value-bearing verifiers or trusted setups.
+- Smart accounts are for onboarding and authorization, not payment privacy.
+- Deposits and withdrawals are public. In the first release, the submitting account, time, fee payer and pool are also observable; the in-pool recipient and amount are hidden. Read the canonical privacy model before changing copy or code.
+- Privacy depends on the anonymity set and has metadata limitations. Do not claim anonymity or confidentiality beyond the documented properties.
+- Mainnet and real-value execution remain disabled until all release prerequisites and explicit owner approval exist.
+- Never silently fall back from a requested private payment to a public payment.
+- Never invent balances, FX rates, fees, liquidity, corridors, providers, KYC status, transaction history, receipts or payout success. Synthetic data is acceptable only in clearly isolated tests.
+- A blockchain transaction confirmation is not proof of fiat payout completion. Track on-chain settlement and off-chain payout separately.
+- Keep shielded keys, notes, witnesses and proof material on the user's device. Do not put them in backend requests, application logs, issues, screenshots or fixtures.
 
-## Security and product integrity
+## Security-sensitive changes
 
-- **Never invent runtime corridor data, rates, partners, balances, transactions, successful payouts or deployed contract IDs.** Synthetic inputs are acceptable only as labeled, isolated test fixtures.
-- Distinguish *designed*, *implemented*, *verified on testnet*, *deployed* and *audited*. Document actual transactions when claiming on-chain behavior.
-- Blockchain finality and fiat payout completion are separate events.
-- Confidential spend keys, note secrets, recovery credentials and proof witnesses must not be sent to ordinary backend APIs.
-- Changes to signing, custody, issuer roles, ZK verifier inputs or fund release need an approved threat-model review.
-- Reusing prior-art smart contracts or skills requires license/security due diligence and attribution.
-- Do not deploy contracts, provision accounts, connect external financial providers or use signing credentials without explicit maintainer authorization.
+Changes to wallet signing, shielded key derivation/recovery, privacy disclosures, relayer authorization, issuer/asset assumptions, Soroban authorization, API credentials, webhook signatures, tenant isolation or payment-state transitions require focused threat-model review and negative tests.
 
-PRs should include screenshots for UI changes, tests, compatibility notes and a concise security/privacy impact assessment.
+Do not publish vulnerability details in public issues. Follow [SECURITY.md](SECURITY.md) and report security findings privately. Never upload production credentials, private keys, recovery phrases, real customer data or KYC records.
 
-## Licensing and community
+Testnet work must use test assets and disposable identities. Contract deployment, upgrade, TTL extension, admin changes and other privileged on-chain state changes require explicit maintainer/owner authorization for the exact operation. Mainnet operations are out of scope.
 
-The code is developed publicly; licensing and security policies will be finalized through the organization's normal governance process.
+## Engineering standards
 
-Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Send exploit reports privately via [SECURITY.md](SECURITY.md).
+- Follow the local style and toolchain documented in each repository.
+- Add regression tests for defects and negative tests for authorization or privacy boundaries.
+- Keep API wire models, generated SDK types, runtime validators and frontend consumers compatible.
+- Keep the contracts privacy lock as the source of truth for upstream versions, artifact hashes, deployments and rail gates.
+- Preserve third-party LICENSE, NOTICE and attribution files. Do not change the license of an upstream dependency.
+- Prefer accessible, responsive, plain-language user experiences; target WCAG 2.2 AA and respect reduced motion.
+- Use Conventional Commits where practical (`feat(scope):`, `fix(scope):`, `security(scope):`, `docs(scope):`).
+
+## Licensing
+
+StealthBridge is licensed under the **Apache License, Version 2.0**. The repository root `LICENSE` contains the complete Apache-2.0 text. New contributions to this repository are submitted under Apache-2.0. Preserve copyright notices and all third-party `LICENSE` and `NOTICE` files; this project license change does not alter the licenses of upstream dependencies.
+
+## Community
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For usage questions, consult [SUPPORT.md](SUPPORT.md). For vulnerabilities, use [SECURITY.md](SECURITY.md).
