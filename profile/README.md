@@ -8,6 +8,12 @@
 
 Open-source financial infrastructure for individuals, businesses and payment providers moving stablecoins across borders with privacy built into the payment flow.
 
+## Demo
+
+[![StealthBridge demo: private stablecoin payments on Stellar Testnet](https://img.youtube.com/vi/QFb6yyijFn4/hqdefault.jpg)](https://www.youtube.com/watch?v=QFb6yyijFn4)
+
+Watch the product demo on YouTube (Stellar Testnet, test assets only).
+
 [**Explore StealthBridge**](https://stealthbridge.vercel.app) · [Product roadmap](https://github.com/stealthbridge-labs/.github/blob/main/ROADMAP.md) · [Privacy model](https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/PRIVACY-MODEL.md) · [Contribute](https://github.com/stealthbridge-labs/.github/blob/main/CONTRIBUTING.md)
 
 ![Network: Stellar Testnet](https://img.shields.io/badge/network-Stellar%20Testnet-0d7867)
